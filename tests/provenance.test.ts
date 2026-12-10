@@ -11,7 +11,12 @@ import type { AddressInfo } from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { Builder, LocalSigner } from "@contentauth/c2pa-node";
+import {
+  Builder,
+  Context,
+  createVerifySettings,
+  LocalSigner,
+} from "@contentauth/c2pa-node";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   evaluateSourceManifestInDeliveredChain,
@@ -138,7 +143,7 @@ beforeAll(async () => {
     path.join(testDirectory, "fixtures", "certs", "es256.pem"),
   );
   const signer = LocalSigner.newSigner(certificate, privateKey, "es256");
-  const sourceBuilder = Builder.withJson({
+  const sourceBuilder = await Builder.withJsonAsync({
     claim_generator_info: [
       { name: "art50-ci integration tests", version: "0.2.0" },
     ],
@@ -157,7 +162,7 @@ beforeAll(async () => {
     throw new Error("C2PA source fixture signing produced no bytes.");
   }
 
-  const deliveryBuilder = Builder.withJson({
+  const deliveryBuilder = await Builder.withJsonAsync({
     claim_generator_info: [
       { name: "art50-ci integration tests", version: "0.2.0" },
     ],
@@ -176,14 +181,17 @@ beforeAll(async () => {
     throw new Error("C2PA delivery fixture signing produced no bytes.");
   }
 
-  const decoyBuilder = Builder.withJson({
-    claim_generator_info: [
-      { name: "art50-ci integration tests", version: "0.2.0" },
-    ],
-    title: "decoy.png",
-    format: "image/png",
-    instance_id: "xmp:iid:art50-ci-decoy",
-  });
+  const decoyBuilder = await Builder.withJsonAsync(
+    {
+      claim_generator_info: [
+        { name: "art50-ci integration tests", version: "0.2.0" },
+      ],
+      title: "decoy.png",
+      format: "image/png",
+      instance_id: "xmp:iid:art50-ci-decoy",
+    },
+    new Context(createVerifySettings({ verifyAfterSign: false })),
+  );
   decoyBuilder.addAssertion(
     "org.art50-ci.decoy",
     JSON.stringify({ digitalSourceType }),
