@@ -15,10 +15,10 @@ import type { LookupFunction } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  Context,
   createVerifySettings,
   isActionsAssertion,
   Reader,
-  settingsToJson,
 } from "@contentauth/c2pa-node";
 import {
   createNetworkPolicy,
@@ -31,6 +31,16 @@ import { persistedProvenanceEvidence } from "./report-privacy.js";
 
 const DEFAULT_MAX_BYTES = 50 * 1024 * 1024;
 const DEFAULT_TIMEOUT_MS = 20_000;
+
+const PROVENANCE_READER_CONTEXT = new Context(
+  createVerifySettings({
+    verifyAfterReading: true,
+    verifyTrust: false,
+    verifyTimestampTrust: false,
+    ocspFetch: false,
+    remoteManifestFetch: false,
+  }),
+);
 
 const MIME_BY_EXTENSION: Readonly<Record<string, string>> = {
   ".avif": "image/avif",
@@ -579,15 +589,7 @@ export async function inspectProvenance(
         buffer: loaded.buffer,
         mimeType: loaded.mimeType,
       },
-      settingsToJson(
-        createVerifySettings({
-          verifyAfterReading: true,
-          verifyTrust: false,
-          verifyTimestampTrust: false,
-          ocspFetch: false,
-          remoteManifestFetch: false,
-        }),
-      ),
+      PROVENANCE_READER_CONTEXT,
     );
     if (reader) {
       const store = reader.json();

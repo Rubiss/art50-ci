@@ -4,16 +4,16 @@ import os from "node:os";
 import path from "node:path";
 import unzipper from "unzipper";
 
-const version = "0.6.4";
+const version = "0.12.3";
 const releaseTag = encodeURIComponent(`@contentauth/c2pa-node@${version}`);
 const binaries = {
   x64: {
     target: "x86_64-unknown-linux-gnu",
-    sha256: "fc645619ae218921b46befa031dea4def2981dc541e91a7860add4634fec5aad",
+    sha256: "bc6af5c051c4f8973bf9689c9dbb45cd4bd0368038355b2304da94c00707328e",
   },
   arm64: {
     target: "aarch64-unknown-linux-gnu",
-    sha256: "07b855f150a267fa0593db355eb39a77f4ffdbe54306e50860678c3ed45d0178",
+    sha256: "f417816b9a9aa86d7444386b96c9803ac0088ada409268b0dd7222d8cffeabfc",
   },
 };
 

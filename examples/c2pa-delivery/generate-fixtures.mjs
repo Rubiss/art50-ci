@@ -195,7 +195,7 @@ async function main() {
   const signer = LocalSigner.newSigner(certificate, privateKey, "es256");
   const unsignedCard = createFixtureCard();
 
-  const sourceBuilder = Builder.withJson({
+  const sourceBuilder = await Builder.withJsonAsync({
     claim_generator_info: [
       { name: "art50-ci public test fixtures", version: "0.3.0" },
     ],
@@ -217,7 +217,7 @@ async function main() {
     throw new Error("C2PA source signing produced no bytes.");
   }
 
-  const deliveryBuilder = Builder.withJson({
+  const deliveryBuilder = await Builder.withJsonAsync({
     claim_generator_info: [
       { name: "art50-ci public test fixtures", version: "0.3.0" },
     ],

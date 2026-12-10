@@ -211,11 +211,11 @@ describe("GitHub Action metadata", () => {
       "utf8",
     );
     expect(source).toContain(
-      "fc645619ae218921b46befa031dea4def2981dc541e91a7860add4634fec5aad",
+      "bc6af5c051c4f8973bf9689c9dbb45cd4bd0368038355b2304da94c00707328e",
     );
     expect(source).toContain(
-      "07b855f150a267fa0593db355eb39a77f4ffdbe54306e50860678c3ed45d0178",
+      "f417816b9a9aa86d7444386b96c9803ac0088ada409268b0dd7222d8cffeabfc",
     );
-    expect(source).toContain('const version = "0.6.4"');
+    expect(source).toContain('const version = "0.12.3"');
   });
 });
